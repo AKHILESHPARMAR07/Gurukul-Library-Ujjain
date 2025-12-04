@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurukul Library Ujjain</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 10px; }
+        .hidden { display: none; }
+    </style>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: { 'orange-600': '#f97316', 'orange-500': '#f97316' }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <div id="app">
+        <!-- Initial Loading State -->
+        <div class="h-screen flex items-center justify-center">
+            <div class="text-xl font-semibold text-slate-600 flex items-center gap-2">
+                Loading Library App...
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script type="module">
+        // --- 1. Icons (SVG Strings) ---
+        const icons = {
+            BookOpen: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-10 10-10 10 10 10 10-4 10-10 10-10-10-10-10Z"/><path d="M12 2v20"/><path d="M12 12H6"/><path d="M12 12h6"/></svg>`,
+            Wifi: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55s1.5-1.5 4-1.5 4 1.5 4 1.5"/><path d="M2.5 9s1.5-2 6.5-2 6.5 2 6.5 2"/><path d="M0 6s1-2.5 9-2.5 9 2.5 9 2.5"/></svg>`,
+            Wind: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.7 4.3H2"/><path d="M13.2 21.3a2.5 2.5 0 1 1 1.8-4.3H2"/><path d="M19.4 12.5c.3-.4.6-.8 1-1.2h0l-2-3"/><path d="M14.4 7c.3-.4.6-.8 1-1.2h0l-2-3"/></svg>`,
+            Zap: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+            ShieldCheck: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>`,
+            Droplet: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66c1.67 1.67 1.67 4.37 0 6.04L12 21.31 6.34 15.69c-1.67-1.67-1.67-4.37 0-6.04L12 2.69z"/></svg>`,
+            Clock: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+            MapPin: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.7C17.3 17 22 13 22 9a6 6 0 0 0-12 0c0 4 4.7 8 10 12"/><circle cx="12" cy="12" r="3"/></svg>`,
+            Phone: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.19 2 19.78 19.78 0 0 1-8.5-4.48 19.78 19.78 0 0 1-4.48-8.5A2 2 0 0 1 3.1 2H6.1a2 2 0 0 1 2 1.7L9.4 8c.2.6-.1 1.2-.6 1.6L5.8 13.5a13 13 0 0 0 4.7 4.7l4.3-3c.4-.5 1-.8 1.6-.6l3.3 1.3a2 2 0 0 1 1.7 2Z"/></svg>`,
+            Menu: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>`,
+            X: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+            Star: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+            CheckCircle2: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+            Users: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+            Armchair: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9c1.1 0 2 .9 2 2v3c0 .5-.4 1-1 1H4c-.6 0-1-.5-1-1v-3c0-1.1.9-2 2-2h14Z"/><path d="M16 5V4c0-1.1.9-2 2-2h0c1.1 0 2 .9 2 2v2"/><path d="M8 5V4c0-1.1-.9-2-2-2h0C4.9 2 4 2.9 4 4v2"/><path d="M7.7 19.3c.6.4 1.5.7 2.3.7h3c.8 0 1.7-.3 2.3-.7"/><path d="M20 15v-3c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v3"/></svg>`,
+            Sparkles: (cls) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.83 1.87L8 2l-1 4-4 1.5 4 1.5 1.17 6.13L12 22l1.83-1.87L16 22l1-4 4-1.5-4-1.5L12 3Z"/></svg>`
+        };
+
+        // --- 2. State Management ---
+        const state = {
+            isMenuOpen: false,
+            showLLMModal: false,
+            studyTopic: '',
+            studyPlan: '',
+            isLoading: false
+        };
+
+        // --- 3. App Logic & Rendering ---
+        function render() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <!-- Navigation -->
+                <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-md z-50">
+                    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                        <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToSection('home')">
+                            ${icons.BookOpen("h-8 w-8 text-orange-600")}
+                            <span class="text-xl font-bold text-slate-900">Gurukul Library</span>
+                        </div>
+                        <div class="hidden md:flex gap-8 font-medium text-slate-600">
+                            <button onclick="scrollToSection('about')" class="hover:text-orange-600 transition">About</button>
+                            <button onclick="scrollToSection('plans')" class="hover:text-orange-600 transition">Plans</button>
+                            <button onclick="scrollToSection('facilities')" class="hover:text-orange-600 transition">Facilities</button>
+                            <button onclick="scrollToSection('contact')" class="hover:text-orange-600 transition">Contact</button>
+                        </div>
+                        <div class="md:hidden">
+                            <button onclick="toggleMenu()" class="text-slate-900">
+                                ${state.isMenuOpen ? icons.X("w-7 h-7") : icons.Menu("w-7 h-7")}
+                            </button>
+                        </div>
+                    </div>
+                    ${state.isMenuOpen ? `
+                        <div class="md:hidden bg-white border-t border-slate-100 absolute w-full">
+                            <div class="flex flex-col p-4 gap-4 text-center font-medium">
+                                <button onclick="scrollToSection('about')" class="py-2 hover:bg-orange-50 rounded">About</button>
+                                <button onclick="scrollToSection('plans')" class="py-2 hover:bg-orange-50 rounded">Plans</button>
+                                <button onclick="scrollToSection('facilities')" class="py-2 hover:bg-orange-50 rounded">Facilities</button>
+                                <button onclick="scrollToSection('contact')" class="py-2 hover:bg-orange-50 rounded">Contact</button>
+                            </div>
+                        </div>` : ''}
+                </nav>
+
+                <!-- Hero Section -->
+                <section id="home" class="relative h-screen min-h-[600px] flex items-center justify-center bg-slate-900 text-white overflow-hidden pt-20">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                             class="w-full h-full object-cover opacity-30" alt="Library">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-900/80"></div>
+                    </div>
+                    <div class="container mx-auto px-4 z-10 text-center">
+                        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+                            Focus, Learn, and <span class="text-orange-500">Achieve Your Dreams</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+                            Experience the most peaceful and disciplined study environment in Ujjain.
+                        </p>
+                        <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                            <button onclick="scrollToSection('plans')" class="px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-full transition transform hover:scale-105 shadow-lg">
+                                Join Now
+                            </button>
+                            <span class="text-orange-300 font-semibold text-lg tracking-wide">Plans starting at ₹600/month</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- About Us -->
+                <section id="about" class="py-20 bg-white">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-3xl mx-auto text-center">
+                            <h2 class="text-3xl font-bold mb-6 text-slate-900">About Gurukul Library</h2>
+                            <div class="w-20 h-1 bg-orange-500 mx-auto mb-8 rounded-full"></div>
+                            <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                                At <strong>Gurukul Library Ujjain</strong>, we built a sanctuary for students in Mahakal Vaniya.
+                            </p>
+                            <p class="text-lg text-slate-600 leading-relaxed">
+                                Our mission is to provide a <strong>disciplined, safe, and comfortable environment</strong> for your success.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Membership Plans -->
+                <section id="plans" class="py-20 bg-slate-50">
+                    <div class="container mx-auto px-4">
+                        <div class="text-center mb-16">
+                            <h2 class="text-3xl font-bold text-slate-900">Membership Plans</h2>
+                            <p class="text-slate-600 mt-4">Flexible options for every student's need.</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            <!-- Economy Plan -->
+                            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-xl transition relative overflow-hidden group">
+                                <div class="absolute top-0 left-0 w-full h-1 bg-slate-400 group-hover:bg-slate-600 transition"></div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Economy Plan</h3>
+                                <div class="text-4xl font-bold text-slate-900 mb-6">₹600<span class="text-sm text-slate-500 font-normal">/mo</span></div>
+                                <ul class="space-y-4 mb-8 text-slate-600">
+                                    <li class="flex items-center">${icons.Armchair("w-5 h-5 text-slate-400 mr-3")} Unreserved Seat</li>
+                                    <li class="flex items-center">${icons.Wifi("w-5 h-5 text-green-500 mr-3")} High-Speed WiFi</li>
+                                    <li class="flex items-center">${icons.Droplet("w-5 h-5 text-blue-400 mr-3")} RO Water</li>
+                                </ul>
+                                <button onclick="openWhatsApp('Economy Plan (₹600)')" class="w-full py-3 border-2 border-slate-800 text-slate-800 font-bold rounded-lg hover:bg-slate-800 hover:text-white transition">Choose Economy</button>
+                            </div>
+                            <!-- Basic Plan -->
+                            <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-8 hover:shadow-xl transition relative overflow-hidden group">
+                                <div class="absolute top-0 left-0 w-full h-1 bg-orange-400 group-hover:bg-orange-600 transition"></div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Basic Reserved</h3>
+                                <div class="text-4xl font-bold text-orange-600 mb-6">₹700<span class="text-sm text-slate-500 font-normal">/mo</span></div>
+                                <ul class="space-y-4 mb-8 text-slate-600">
+                                    <li class="flex items-center">${icons.CheckCircle2("w-5 h-5 text-orange-500 mr-3")} Reserved Cabin</li>
+                                    <li class="flex items-center">${icons.Wifi("w-5 h-5 text-green-500 mr-3")} High-Speed WiFi</li>
+                                    <li class="flex items-center">${icons.Zap("w-5 h-5 text-slate-400 mr-3")} Common Charging</li>
+                                </ul>
+                                <button onclick="openWhatsApp('Basic Reserved Plan (₹700)')" class="w-full py-3 bg-orange-100 text-orange-700 font-bold rounded-lg hover:bg-orange-200 transition">Choose Basic</button>
+                            </div>
+                            <!-- Standard Plan -->
+                            <div class="bg-white rounded-2xl shadow-xl border-2 border-orange-500 p-8 transform md:-translate-y-4 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">POPULAR</div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Standard Reserved</h3>
+                                <div class="text-4xl font-bold text-orange-600 mb-6">₹800<span class="text-sm text-slate-500 font-normal">/mo</span></div>
+                                <ul class="space-y-4 mb-8 text-slate-600">
+                                    <li class="flex items-center">${icons.CheckCircle2("w-5 h-5 text-orange-500 mr-3")} Reserved Cabin</li>
+                                    <li class="flex items-center">${icons.Zap("w-5 h-5 text-yellow-500 mr-3")} Personal Charging</li>
+                                    <li class="flex items-center">${icons.Armchair("w-5 h-5 text-orange-500 mr-3")} Comfortable Seating</li>
+                                </ul>
+                                <button onclick="openWhatsApp('Standard Reserved Plan (₹800)')" class="w-full py-3 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition shadow-lg">Choose Standard</button>
+                            </div>
+                            <!-- Premium AC -->
+                            <div class="bg-slate-900 rounded-2xl shadow-lg border border-slate-700 p-8 text-white relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
+                                <h3 class="text-xl font-bold mb-2 text-blue-300">Premium AC</h3>
+                                <div class="text-4xl font-bold text-white mb-6">₹900<span class="text-sm text-slate-400 font-normal">/mo</span></div>
+                                <ul class="space-y-4 mb-8 text-slate-300">
+                                    <li class="flex items-center">${icons.CheckCircle2("w-5 h-5 text-blue-400 mr-3")} Reserved Cabin</li>
+                                    <li class="flex items-center">${icons.Wind("w-5 h-5 text-blue-400 mr-3")} Fully Air-Conditioned</li>
+                                    <li class="flex items-center">${icons.Armchair("w-5 h-5 text-blue-400 mr-3")} Premium Chair</li>
+                                </ul>
+                                <button onclick="openWhatsApp('Premium AC Plan (₹900)')" class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-lg">Choose AC Plan</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Facilities & Why Choose Us -->
+                <section id="facilities" class="py-20 bg-white">
+                    <div class="container mx-auto px-4">
+                        <div class="grid lg:grid-cols-2 gap-16">
+                            <div>
+                                <h2 class="text-3xl font-bold text-slate-900 mb-8">Premium Facilities</h2>
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <!-- Facility Items -->
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.Wifi("w-5 h-5 text-green-500 mr-3")} High-speed WiFi</div>
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.Wind("w-5 h-5 text-blue-500 mr-3")} AC Rooms</div>
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.Users("w-5 h-5 text-purple-500 mr-3")} Silent Zone</div>
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.ShieldCheck("w-5 h-5 text-slate-600 mr-3")} CCTV Cameras</div>
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.Zap("w-5 h-5 text-yellow-500 mr-3")} Personal Charging</div>
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.Droplet("w-5 h-5 text-blue-400 mr-3")} RO Water</div>
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.CheckCircle2("w-5 h-5 text-orange-500 mr-3")} Clean Environment</div>
+                                    <div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100">${icons.Armchair("w-5 h-5 text-red-400 mr-3")} Comfy Chairs</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-slate-900 mb-8">Why Choose Gurukul?</h2>
+                                <div class="space-y-6">
+                                    <div class="flex"><div class="flex-shrink-0 mt-1"><div class="w-8 h-8 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-sm">1</div></div><div class="ml-4"><h4 class="text-lg font-bold text-slate-800">Affordable Excellence</h4><p class="text-slate-600">Premium facilities starting at just ₹600/month.</p></div></div>
+                                    <div class="flex"><div class="flex-shrink-0 mt-1"><div class="w-8 h-8 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-sm">2</div></div><div class="ml-4"><h4 class="text-lg font-bold text-slate-800">Prime Location</h4><p class="text-slate-600">Mahakal Vaniya, accessible from all areas.</p></div></div>
+                                    <div class="flex"><div class="flex-shrink-0 mt-1"><div class="w-8 h-8 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-sm">3</div></div><div class="ml-4"><h4 class="text-lg font-bold text-slate-800">Dedicated Discipline</h4><p class="text-slate-600">Strict decorum for zero distractions.</p></div></div>
+                                    <div class="flex"><div class="flex-shrink-0 mt-1"><div class="w-8 h-8 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-sm">4</div></div><div class="ml-4"><h4 class="text-lg font-bold text-slate-800">Flexible Timings</h4><p class="text-slate-600">Morning to late night.</p></div></div>
+                                </div>
+                                <button onclick="toggleLLMModal(true)" class="mt-8 flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full transition transform hover:scale-105 shadow-lg">
+                                    ${icons.Sparkles("w-5 h-5")} Apni Adhyayan Yojana Banayein (Study Plan Idea)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gallery Section -->
+                <section class="py-20 bg-slate-900 text-white text-center">
+                    <div class="container mx-auto px-4">
+                         <h2 class="text-3xl font-bold mb-4">A Glimpse Inside</h2>
+                         <p class="text-slate-300 max-w-2xl mx-auto mb-10">State-of-the-art facilities designed for productivity.</p>
+                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                            <div class="aspect-square bg-slate-800 rounded-lg flex items-center justify-center p-4 relative overflow-hidden"><span class="font-semibold text-orange-400 z-10">Reserved Cabins</span><img src="https://placehold.co/500x500/0f172a/f97316?text=Gurukul+Reserved" class="absolute inset-0 w-full h-full object-cover opacity-10"></div>
+                            <div class="aspect-square bg-slate-800 rounded-lg flex items-center justify-center p-4 relative overflow-hidden"><span class="font-semibold text-orange-400 z-10">AC Section</span><img src="https://placehold.co/500x500/0f172a/f97316?text=Gurukul+AC" class="absolute inset-0 w-full h-full object-cover opacity-10"></div>
+                            <div class="aspect-square bg-slate-800 rounded-lg flex items-center justify-center p-4 relative overflow-hidden"><span class="font-semibold text-orange-400 z-10">Comfortable Seating</span><img src="https://placehold.co/500x500/0f172a/f97316?text=Gurukul+Seating" class="absolute inset-0 w-full h-full object-cover opacity-10"></div>
+                            <div class="aspect-square bg-slate-800 rounded-lg flex items-center justify-center p-4 relative overflow-hidden"><span class="font-semibold text-orange-400 z-10">Safe Environment</span><img src="https://placehold.co/500x500/0f172a/f97316?text=Gurukul+Safe" class="absolute inset-0 w-full h-full object-cover opacity-10"></div>
+                         </div>
+                    </div>
+                </section>
+
+                <!-- Testimonials -->
+                <section class="py-20 bg-slate-50">
+                    <div class="container mx-auto px-4">
+                        <h2 class="text-3xl font-bold text-center text-slate-900 mb-12">What Our Students Say</h2>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex items-center mb-4 text-yellow-400">${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}</div>
+                                <p class="text-slate-600 mb-4 italic">"I prepared for MPPSC here. Silence is unmatched."</p>
+                                <div class="font-bold text-slate-800">Rahul Sharma</div>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex items-center mb-4 text-yellow-400">${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}</div>
+                                <p class="text-slate-600 mb-4 italic">"Best thing is the AC room and comfy chair."</p>
+                                <div class="font-bold text-slate-800">Priya Verma</div>
+                            </div>
+                             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex items-center mb-4 text-yellow-400">${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}${icons.Star("w-4 h-4 fill-current")}</div>
+                                <p class="text-slate-600 mb-4 italic">"Charging point at every desk is a lifesaver."</p>
+                                <div class="font-bold text-slate-800">Sandeep Jain</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Us -->
+                <section id="contact" class="py-20 bg-white">
+                    <div class="container mx-auto px-4">
+                        <div class="bg-orange-600 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                            <div class="p-10 md:w-1/2 text-white">
+                                <h2 class="text-3xl font-bold mb-6">Visit Us Today</h2>
+                                <div class="space-y-6">
+                                    <div class="flex items-start">${icons.MapPin("w-6 h-6 mr-4 mt-1 text-orange-200")}<div><h4 class="font-bold text-lg">Address</h4><p class="text-orange-100">Gurukul Library Ujjain,<br>C 6/16, Mahakal Vaniya,<br>Ujjain, MP 456010</p></div></div>
+                                    <div class="flex items-start">${icons.Clock("w-6 h-6 mr-4 mt-1 text-orange-200")}<div><h4 class="font-bold text-lg">Timings</h4><p class="text-orange-100">6:30 AM - 10:30 PM (Mon-Sun)</p></div></div>
+                                    <div class="flex items-start">${icons.Phone("w-6 h-6 mr-4 mt-1 text-orange-200")}<div><h4 class="font-bold text-lg">Contact (Call & WhatsApp)</h4><p class="text-orange-100 text-xl font-bold">+91 9575205666</p></div></div>
+                                </div>
+                                <button onclick="window.open('tel:+919575205666')" class="mt-10 bg-white text-orange-600 px-8 py-3 rounded-full font-bold hover:bg-orange-50 transition">Call Now</button>
+                            </div>
+                            <div class="bg-slate-200 md:w-1/2 min-h-[300px] relative">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1170.8129990868112!2d75.76016664955748!3d23.17062402283944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3963777555555555%3A0x633324679752f20!2sGurukul%20Library%20Ujjain!5e0!3m2!1sen!2sin!4v1703649600000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+                    <div class="container mx-auto px-4 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+                        <div class="mb-4 md:mb-0">
+                            <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                ${icons.BookOpen("h-6 w-6 text-orange-600")}
+                                <span class="text-lg font-bold text-white">Gurukul Library Ujjain</span>
+                            </div>
+                            <p class="text-sm">Empowering students to achieve their dreams.</p>
+                        </div>
+                        <div class="text-sm"><p>&copy; 2024 Gurukul Library Ujjain. All Rights Reserved.</p></div>
+                    </div>
+                </footer>
+
+                <!-- LLM Modal -->
+                ${state.showLLMModal ? `
+                <div class="fixed inset-0 bg-slate-900 bg-opacity-75 flex items-center justify-center z-[100] p-4" onclick="toggleLLMModal(false)">
+                    <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full p-8 relative" onclick="event.stopPropagation()">
+                        <button onclick="toggleLLMModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800">${icons.X("w-6 h-6")}</button>
+                        <h3 class="text-2xl font-bold mb-4 text-orange-600 flex items-center gap-2">${icons.BookOpen("w-6 h-6")} Apni Adhyayan Yojana Banayein</h3>
+                        <p class="text-slate-600 mb-6">Enter your subject/exam for a short study plan idea.</p>
+                        <input type="text" id="studyTopicInput" value="${state.studyTopic}" oninput="updateTopic(this.value)" placeholder="e.g., MPPSC, Class 12 Maths" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-orange-500 mb-4">
+                        <button onclick="generatePlan()" ${state.isLoading ? 'disabled' : ''} class="w-full py-3 rounded-lg font-bold transition flex items-center justify-center gap-2 ${state.isLoading ? 'bg-slate-400' : 'bg-orange-600 hover:bg-orange-700 text-white'}">
+                            ${state.isLoading ? '<span class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span> Generating...' : icons.Sparkles("w-5 h-5") + ' Yojana Banayein'}
+                        </button>
+                        ${state.studyPlan ? `<div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200 whitespace-pre-wrap"><h4 class="font-bold text-slate-800 mb-2">Plan Idea:</h4><p class="text-slate-700">${state.studyPlan}</p></div>` : ''}
+                    </div>
+                </div>` : ''}
+            `;
+        }
+
+        // --- 4. Global Functions (window attached) ---
+        window.scrollToSection = (id) => {
+            state.isMenuOpen = false;
+            render();
+            const el = document.getElementById(id);
+            if(el) el.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.toggleMenu = () => {
+            state.isMenuOpen = !state.isMenuOpen;
+            render();
+        };
+
+        window.openWhatsApp = (plan) => {
+            window.open(`https://wa.me/919575205666?text=I am interested in the ${plan}`, '_blank');
+        };
+
+        window.toggleLLMModal = (show) => {
+            state.showLLMModal = show;
+            render();
+        };
+
+        window.updateTopic = (val) => {
+            state.studyTopic = val;
+        };
+
+        window.generatePlan = async () => {
+            if (!state.studyTopic.trim()) {
+                state.studyPlan = 'Please enter a subject name.';
+                render();
+                return;
+            }
+            state.isLoading = true;
+            state.studyPlan = '';
+            render();
+
+            try {
+                // NOTE: For a static HTML file running in browser, you usually need a proxy or put your key here.
+                // Since this is a demo file for the user, I'm keeping the structure but the key is empty.
+                const apiKey = ""; // User needs to insert key here if running locally
+                if(!apiKey) {
+                    state.studyPlan = "API Key missing. Please edit index.html and add your Gemini API Key in the script.";
+                    state.isLoading = false;
+                    render();
+                    return;
+                }
+                
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Study plan for: ${state.studyTopic}` }] }]
+                    })
+                });
+                const data = await response.json();
+                state.studyPlan = data.candidates?.[0]?.content?.parts?.[0]?.text || "No plan generated.";
+            } catch (e) {
+                state.studyPlan = "Error generating plan.";
+            }
+            state.isLoading = false;
+            render();
+        };
+
+        // Initial Render
+        render();
+    </script>
+</body>
+</html>
